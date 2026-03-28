@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Attendance System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-dark">Admin Access</h3>
+            <p class="text-muted small">Please enter your password to manage student datasets.</p>
+        </div>
+
+        <form action="/admin/login" method="POST">
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" 
+                       class="form-control" 
+                       id="password" 
+                       name="password" 
+                       placeholder="Enter admin password" 
+                       required 
+                       autofocus>
+            </div>
+            
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">Unlock Directory</button>
+                <a href="/" class="btn btn-link btn-sm text-decoration-none text-muted">Back to Dashboard</a>
+            </div>
+        </form>
+        
+        <div class="mt-4 text-center">
+            <small class="text-muted">Security Note: Unauthorized access is logged.</small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

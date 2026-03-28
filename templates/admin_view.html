@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Viewer | {{ student_name }}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="header-admin d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-0 fw-bold text-white">Student Dataset Viewer</h2>
+            <div class="d-flex align-items-center mt-1">
+                <span class="stats-badge me-3 text-white">Name: <strong>{{ student_name }}</strong></span>
+                <span class="stats-badge text-white">ID: <code>{{ student_id }}</code></span>
+            </div>
+        </div>
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+            <a href="/admin/directory" class="btn btn-warning btn-sm fw-bold">Back to Directory</a>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="alert alert-info mx-4 mt-4 shadow-sm border-0" role="alert">
+            <i class="bi bi-camera-fill"></i> 
+            <strong>Data Verification:</strong> Review the 50 captured samples. Faces should be clear, well-lit, and centered. If samples are poor, delete the student and re-enroll for better recognition accuracy.
+        </div>
+
+        <div class="dataset-grid">
+            {% for img in images %}
+                <div class="face-card">
+                    <img src="{{ url_for('serve_dataset_image', student_id=student_id, filename=img) }}" 
+                         alt="Face Sample" 
+                         loading="lazy">
+                    
+                    <div class="img-label" title="{{ img }}">
+                        {{ img }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center w-100 py-5">
+                    <div class="mb-3">
+                        <span style="font-size: 50px;">📂</span>
+                    </div>
+                    <h4 class="text-muted">No images found for this student.</h4>
+                    <p class="text-secondary small">Verify the directory exists at: <code>dataset/{{ student_id }}/</code></p>
+                    <a href="/enrollment" class="btn btn-primary mt-2">Go to Enrollment</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

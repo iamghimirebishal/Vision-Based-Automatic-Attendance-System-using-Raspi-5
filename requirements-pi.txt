@@ -1,0 +1,23 @@
+# --- Web & Database ---
+flask
+flask-sqlalchemy
+mysql-connector-python
+python-dotenv
+
+# --- Computer Vision & AI ---
+# Use headless version for better performance on Pi (no GUI needed for the background loop)
+opencv-contrib-python-headless
+mediapipe
+numpy<2.0.0
+
+# --- Hardware Control (Pi 5 Specific) ---
+# RPi.GPIO does NOT work on Pi 5. We use rpi-lgpio as a drop-in replacement.
+rpi-lgpio
+gpiozero
+# For the I2C LCD
+smbus2
+RPLCD
+
+# --- Utilities ---
+scikit-learn
+pandas
